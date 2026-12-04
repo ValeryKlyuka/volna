@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "Волна — свободная музыка",
+  "short_name": "Волна",
+  "description": "Бесплатная свободная музыка: поиск, любимые треки, плейлисты, офлайн и бесконечная волна. Каталог Internet Archive.",
+  "lang": "ru",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#07060f",
+  "theme_color": "#0d0b1e",
+  "categories": ["music", "entertainment"],
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
