@@ -1,7 +1,7 @@
-/* Волна v3 — офлайн-каркас + офлайн-аудио с поддержкой Range. */
-const SHELL_CACHE = 'volna-shell-v3';
+/* Волна v4 — офлайн-каркас + офлайн-аудио с Range. */
+const SHELL_CACHE = 'volna-shell-v4';
 const AUDIO_CACHE = 'volna-audio-v1';
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
+const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg', '/icon-maskable.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL_CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
