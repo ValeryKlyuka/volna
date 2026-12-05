@@ -1,5 +1,5 @@
-/* Волна — service worker v2: офлайн-каркас + офлайн-аудио с Range-запросами. */
-const SHELL_CACHE = 'volna-shell-v2';
+/* Волна v3 — офлайн-каркас + офлайн-аудио с поддержкой Range. */
+const SHELL_CACHE = 'volna-shell-v3';
 const AUDIO_CACHE = 'volna-audio-v1';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
 

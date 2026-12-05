@@ -1,15 +1,15 @@
 {
   "id": "/",
-  "name": "Волна — свободная музыка",
+  "name": "Волна — открытая музыка и радио",
   "short_name": "Волна",
-  "description": "Бесплатная свободная музыка: поиск, любимые треки, плейлисты, офлайн и бесконечная волна. Каталог Internet Archive.",
+  "description": "Агрегатор 10 легальных музыкальных источников и интернет-радио: чистый каталог, офлайн, плейлисты, переносимый профиль.",
   "lang": "ru",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#07060f",
-  "theme_color": "#0d0b1e",
+  "theme_color": "#0b0a18",
   "categories": ["music", "entertainment"],
   "icons": [
     { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
