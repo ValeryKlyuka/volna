@@ -1,5 +1,5 @@
-/* Волна v7 — офлайн-каркас + офлайн-аудио с Range. */
-const SHELL_CACHE = 'volna-shell-v7';
+/* Волна v8 — офлайн-каркас + офлайн-аудио с Range. API не кэшируется. */
+const SHELL_CACHE = 'volna-shell-v8';
 const AUDIO_CACHE = 'volna-audio-v1';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg', '/icon-maskable.svg'];
 
@@ -46,6 +46,8 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+
+  if (url.pathname.startsWith('/api/')) return;
 
   if (req.destination === 'audio' || (url.hostname.endsWith('archive.org') && url.pathname.startsWith('/download/'))){
     e.respondWith(handleAudio(req));
