@@ -1,5 +1,5 @@
-/* Волна v8 — офлайн-каркас + офлайн-аудио с Range. API не кэшируется. */
-const SHELL_CACHE = 'volna-shell-v8';
+/* Волна v9 — офлайн-каркас + офлайн-аудио с Range. API не кэшируется. */
+const SHELL_CACHE = 'volna-shell-v9';
 const AUDIO_CACHE = 'volna-audio-v1';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg', '/icon-maskable.svg'];
 

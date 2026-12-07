@@ -1,15 +1,18 @@
 /**
  * Волна — счётчик слушателей онлайн.
- * Хранит «присутствие» в Upstash Redis (sorted set по времени последнего心跳).
- * Без переменных окружения возвращает { configured:false } — клиент скрывает чип.
+ *
+ * Хранит «присутствие» в Upstash Redis: sorted set, где score — время
+ * последнего сигнала от устройства. Слушатель считается онлайн 5 минут.
+ * Без переменных окружения возвращает { configured:false } — клиент
+ * показывает только это устройство и не выдумывает цифры.
  *
  * Vercel → Project → Settings → Environment Variables:
  *   UPSTASH_REDIS_REST_URL   = https://xxx.upstash.io
  *   UPSTASH_REDIS_REST_TOKEN = xxxxxxxx
- * (бесплатная база создаётся на upstash.com за минуту)
+ * Бесплатная база создаётся на upstash.com за пару минут (см. README).
  */
 const KEY = 'volna:listeners';
-const TTL_MS = 150000; // слушатель считается онлайн 2.5 минуты после последнего сигнала
+const TTL_MS = 300000;
 
 function redisCreds() {
   const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;

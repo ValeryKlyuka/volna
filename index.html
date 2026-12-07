@@ -93,8 +93,9 @@ body.cs-open .main{z-index:46}
 @keyframes fup{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
 .greet-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
 .greet{font-family:var(--fd);font-weight:700;font-size:clamp(19px,4.7vw,27px);line-height:1.25;margin-bottom:3px;min-width:0}
-.live-chip{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;border:1px solid color-mix(in srgb,var(--green) 45%,transparent);background:color-mix(in srgb,var(--green) 10%,transparent);color:var(--green);font-weight:800;font-size:12.5px;font-variant-numeric:tabular-nums;animation:fup .4s ease both}
-.live-chip .ic{color:var(--green)}
+.live-chip{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;border:1px solid color-mix(in srgb,var(--green) 45%,transparent);background:color-mix(in srgb,var(--green) 10%,transparent);color:var(--green);font-weight:800;font-size:12.5px;font-variant-numeric:tabular-nums;animation:fup .4s ease both;transition:color .3s,border-color .3s,background .3s}
+.live-chip .ic{color:currentColor}
+.live-chip.local{color:var(--dim);border-color:var(--line2);background:var(--surface2)}
 .live-chip.busy::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;animation:blink .9s ease-in-out infinite alternate}
 .greet-sub{color:var(--dim);font-size:12.5px;margin-bottom:14px}
 .section{margin-top:22px}
@@ -108,18 +109,18 @@ body.cs-open .main{z-index:46}
 .sec-toggle.open .chev{transform:rotate(180deg);color:var(--accent)}
 .sec-body{animation:fup .3s ease both}
 
-.wave-card{position:relative;overflow:hidden;border-radius:22px;padding:18px 20px 14px;background:linear-gradient(120deg,#ff2ea6 0%,#7c3aed 46%,#22d3ee 116%);box-shadow:0 18px 50px -18px rgba(124,58,237,.65)}
+.wave-card{position:relative;overflow:hidden;border-radius:22px;padding:20px 20px 16px;background:linear-gradient(120deg,#ff2ea6 0%,#7c3aed 46%,#22d3ee 116%);box-shadow:0 18px 50px -18px rgba(124,58,237,.65)}
 .wave-card::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.2) 46%,transparent 60%);transform:translateX(-120%);animation:sheen 6s ease-in-out infinite;pointer-events:none}
 @keyframes sheen{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
 .wave-head{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.wave-eyebrow{font-size:10px;font-weight:800;letter-spacing:.22em;color:rgba(255,255,255,.85)}
-.wave-title{font-family:var(--fd);font-weight:900;font-size:clamp(23px,5.8vw,31px);color:#fff;margin-top:4px}
-.wave-btn{position:relative;z-index:2;width:56px;height:56px;border-radius:50%;background:#fff;color:#1b0b33;display:flex;align-items:center;justify-content:center;flex:none;transition:transform .15s;box-shadow:0 8px 24px rgba(0,0,0,.32)}
+.wave-title{font-family:var(--fd);font-weight:900;font-size:clamp(23px,5.8vw,31px);color:#fff;line-height:1.1}
+.wave-eyebrow{font-size:10px;font-weight:800;letter-spacing:.22em;color:rgba(255,255,255,.82);margin-top:7px}
+.wave-btn{position:relative;z-index:2;width:58px;height:58px;border-radius:50%;background:#fff;color:#1b0b33;display:flex;align-items:center;justify-content:center;flex:none;transition:transform .15s,background .25s,color .25s;box-shadow:0 8px 24px rgba(0,0,0,.32)}
 .wave-btn:active{transform:scale(.92)}
 .wave-btn.on{background:#1b0b33;color:#fff}
 .wave-btn.on::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.6);animation:ring 1.6s ease-out infinite}
 @keyframes ring{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.25);opacity:0}}
-.wave-viz{display:block;width:100%;height:46px;position:relative;z-index:1;margin-top:10px}
+.wave-viz{display:block;width:100%;height:50px;position:relative;z-index:1;margin-top:12px}
 
 .chips{display:flex;flex-wrap:wrap;gap:7px;padding-bottom:2px}
 .chip{flex:none;padding:7px 14px;border-radius:999px;font-weight:700;font-size:12.5px;border:1px solid color-mix(in srgb,var(--c) 52%,transparent);color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);transition:transform .15s,background .2s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
@@ -422,18 +423,18 @@ input[type=range][disabled]{opacity:.32}
   <section class="view active" id="view-home">
     <div class="greet-row">
       <h1 class="greet" id="greeting">Добрый вечер</h1>
-      <span class="live-chip" id="liveChip" hidden title="Слушателей онлайн">
+      <span class="live-chip local" id="liveChip" title="Слушателей онлайн">
         <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        <b id="liveCount">0</b>
+        <b id="liveCount">1</b>
       </span>
     </div>
-    <p class="greet-sub">Открытые источники · интернет-радио · без подписок</p>
+    <p class="greet-sub">Открытые источники · интернет-радио</p>
 
     <div class="wave-card" data-stag style="--i:0">
       <div class="wave-head">
         <div>
-          <div class="wave-eyebrow">БЕСКОНЕЧНЫЙ ПОТОК</div>
           <div class="wave-title">Моя волна</div>
+          <div class="wave-eyebrow">БЕСКОНЕЧНЫЙ ПОТОК</div>
         </div>
         <button class="wave-btn" id="waveBtn" data-action="wave" aria-label="Включить волну"><span id="waveIco"></span></button>
       </div>
@@ -712,15 +713,14 @@ var ICONS={
   download:'<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/>',
   radio:'<circle cx="12" cy="14" r="3"/><path d="M4 8h16v12H4zM7 8l11-4"/>',
   filter:'<path d="M3 5h18M6 12h12M10 19h4"/>',
-  users:'<path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/>',
   save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>'
 };
 function ico(n,s){ s=s||19; return '<svg class="ic" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||"")+'</svg>'; }
 function eqHTML(){ return '<span class="eq"><b><i></i><i></i><i></i></b></span>'; }
 
 /* ---------- state ---------- */
-var LS="volna.v8", AUDIO_CACHE="volna-audio-v1", hasCaches=("caches" in window);
-var TARGET=30, DUR_MAX=60;
+var LS="volna.v9", AUDIO_CACHE="volna-audio-v1", hasCaches=("caches" in window);
+var TARGET=30, DUR_MAX=60, BEAT_MS=120000;
 var DEF_FILTERS={quality:35,license:"all",sort:"priority",coverOnly:false,dedupe:true,durMin:0,durMax:DUR_MAX};
 var DEF_SECTIONS={recent:false,radiofav:false,dislikes:false,history:false};
 
@@ -811,11 +811,15 @@ var SID=(function(){
 function renderListeners(){
   var chip=$("#liveChip");
   if(!chip) return;
-  if(!S.listenersOn||typeof S.listeners!=="number"){ chip.hidden=true; return; }
+  var global=S.listenersOn&&typeof S.listeners==="number";
+  var n=global?S.listeners:1;
   chip.hidden=false;
-  $("#liveCount").textContent=S.listeners;
-  chip.classList.toggle("busy",S.listeners>1);
-  chip.title="Слушателей онлайн: "+S.listeners;
+  $("#liveCount").textContent=n;
+  chip.classList.toggle("local",!global);
+  chip.classList.toggle("busy",global&&n>1);
+  chip.title=global
+    ? "Слушателей онлайн: "+n
+    : "Сейчас слушает это устройство. Общий счётчик включается бесплатно — инструкция в README.";
 }
 function pingListeners(beat){
   if(location.protocol!=="https:"&&location.hostname!=="localhost") return Promise.resolve();
@@ -826,11 +830,10 @@ function pingListeners(beat){
     if(!r.ok) throw new Error("http");
     return r.json();
   }).then(function(j){
-    if(j&&j.configured&&typeof j.count==="number"){
-      S.listenersOn=true; S.listeners=j.count;
-    } else { S.listenersOn=false; S.listeners=null; }
+    if(j&&j.configured&&typeof j.count==="number"){ S.listenersOn=true; S.listeners=j.count; }
+    else { S.listenersOn=false; S.listeners=null; }
     safe(renderListeners)();
-  }).catch(function(){ /* тихо: счётчик опционален */ });
+  }).catch(function(){});
 }
 
 /* ---------- quality ---------- */
@@ -1471,7 +1474,8 @@ function startWave(){
   });
 }
 function toggleWave(){
-  if(S.wave&&S.current){ stopAll(); toast("Волна остановлена","info"); return; }
+  if(S.playing){ stopAll(); toast("Воспроизведение остановлено","info"); return; }
+  if(S.current){ S.playIntent=true; audio.play().catch(function(){ toast("Не удалось начать воспроизведение","warn"); }); return; }
   startWave();
 }
 function extendWave(){
@@ -1689,7 +1693,7 @@ function clearDislikes(){
 
 /* ---------- profile ---------- */
 function exportProfile(){
-  var data={app:"volna-profile",version:8,exportedAt:new Date().toISOString(),
+  var data={app:"volna-profile",version:9,exportedAt:new Date().toISOString(),
     data:{likes:store.likes,playlists:store.playlists,history:store.history,recent:store.recent,
       offline:store.offline,dislikes:store.dislikes,prefs:store.prefs,keys:store.keys,wavePlaylist:store.wavePlaylist}};
   var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
@@ -2204,9 +2208,6 @@ function renderSources(){
       +'</div>';
   }).join("");
   html+='<div class="src-card"><div class="src-top"><span class="src-hue" style="--c:#ffb020"></span><div class="src-info"><div class="src-name">Radio Browser · эфир</div><div class="src-meta"><span class="tag" style="--c:#ffb020">Лицензия станции</span><span class="st ok">'+S.radio.list.length+' станций</span></div></div><label class="tgl"><input type="checkbox" data-radio="1"'+(store.prefs.radioOn!==false?" checked":"")+'><span class="sw"></span></label></div><div class="src-note">СНГ и англоязычные страны, расширенный список Беларуси. Только HTTPS-потоки; эфир нельзя сохранить офлайн.</div></div>';
-  var lState=S.listenersOn?'<span class="st ok">'+S.listeners+' онлайн</span>':'<span class="st off">не подключён</span>';
-  html+='<div class="src-card"><div class="src-top"><span class="src-hue" style="--c:#3ddc84"></span><div class="src-info"><div class="src-name">Счётчик слушателей</div><div class="src-meta">'+lState+'</div></div></div>'
-    +'<div class="src-note">Показывает, сколько людей слушают прямо сейчас. Включается переменными Upstash Redis в настройках проекта Vercel —详见 README. Без них чип скрыт, выдуманных цифр нет.</div></div>';
   $("#sourcesList").innerHTML=html;
 }
 function syncOffBtn(){
@@ -2220,9 +2221,9 @@ function syncOffBtn(){
   $("#offLbl").textContent=dl?dl.p+"%":cached?"Сохранено":"Офлайн";
 }
 function renderWaveCard(){
-  var on=!!(S.wave&&S.current),b=$("#waveBtn");
+  var on=S.playing,b=$("#waveBtn");
   b.classList.toggle("on",on);
-  b.setAttribute("aria-label",on?"Остановить волну":"Включить волну");
+  b.setAttribute("aria-label",on?"Остановить воспроизведение":"Включить волну");
   $("#waveIco").innerHTML=ico(on?"stop":"play",24);
   vizEnsure();
 }
@@ -2893,7 +2894,7 @@ function boot(){
   loadCatalog();
   vizEnsure();
   pingListeners(true);
-  setInterval(function(){ if(!document.hidden) pingListeners(true); },45000);
+  setInterval(function(){ if(!document.hidden) pingListeners(true); },BEAT_MS);
   if(!standalone&&!store.installDismissed) setTimeout(function(){ if(!store.installDismissed) $("#installBanner").hidden=false; },8000);
 }
 try{ boot(); }
